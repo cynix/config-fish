@@ -1,4 +1,5 @@
 completions/
 fish_variables*
+fisher_records
 local.fish
 *.local.fish
