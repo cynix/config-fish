@@ -43,11 +43,14 @@ function _tide_item_jj
   set jj_deleted  $jj_changes[2]
   set jj_modified $jj_changes[3]
 
-  set jj_status (jj --ignore-working-copy --at-operation=@ --color=always --no-pager log --limit=1 --no-graph --revisions=@ --template='
+  set jj_status (jj --ignore-working-copy --at-operation=@ --color=always --config=colors.tide_parent.dim=true --no-pager log --limit=1 --no-graph --revisions='
+    coalesce((@ & empty() & description(exact:""))-, @)
+  ' --template='
     separate(" ",
+      if(!current_working_copy, label("tide_parent", "@-")),
       change_id.shortest(4),
-      commit_id.shortest(4),
-      surround("\"", "\"", truncate_end(24, description.first_line(), "…")),
+      commit_id.shortest(7),
+      surround("\"", "\"", truncate_end(40, description.first_line(), "…")),
       concat(
         if(!empty, "✏️"),
         if(conflict, "💥"),
